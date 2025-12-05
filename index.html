@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Михаил Орлов | Портфолио</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #06b6d4; /* Cyan 500 */
+            --primary-dark: #0891b2;
+            --secondary: #8b5cf6; /* Violet 500 */
+            --bg-dark: #0f172a; /* Slate 900 */
+            --bg-card: rgba(30, 41, 59, 0.7);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+            border: 2px solid #1e293b;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-gold {
+            background: linear-gradient(to right, #facc15, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* List Styling */
+        ul.custom-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        ul.custom-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Blob Background Animation */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 10s infinite alternate;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* Typography enhancements for long text */
+        .prose-text p {
+            margin-bottom: 1.25rem;
+            color: #cbd5e1;
+        }
+        .prose-text strong {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            font-weight: 700;
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased relative selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="blob bg-cyan-600 w-[500px] h-[500px] top-[-10%] left-[-10%]"></div>
+        <div class="blob bg-violet-600 w-[500px] h-[500px] bottom-[-10%] right-[-10%] animation-delay-2000"></div>
+        <div class="blob bg-blue-600 w-[300px] h-[300px] top-[40%] left-[30%] opacity-20"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-mono font-bold text-xl tracking-tighter text-white">
+                    <span class="text-cyan-400">&lt;</span>MO<span class="text-violet-400">/&gt;</span>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#profile" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Профиль</a>
+                        <a href="#education" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Образование</a>
+                        <a href="#experience" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Опыт</a>
+                        <a href="#projects" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Проекты</a>
+                        <a href="#skills" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Навыки</a>
+                        <a href="#interests" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Личное</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex lg:hidden">
+                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden lg:hidden bg-slate-900/95 backdrop-blur-xl border-b border-white/10" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#profile" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-800">Профиль</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-800">Образование</a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-800">Опыт</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-800">Проекты</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-800">Навыки</a>
+                <a href="#interests" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-slate-800">Личное</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10">
+        <!-- Canvas for Particle Network -->
+        <canvas id="networkCanvas" class="absolute inset-0 w-full h-full z-0 opacity-40"></canvas>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="reveal">
+                <div class="inline-block mb-6 px-4 py-1.5 rounded-full bg-slate-800/80 border border-cyan-500/30 text-cyan-300 font-mono text-sm shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                    AI & IoT Engineer
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 text-white leading-tight">
+                    Михаил <span class="text-gradient">Орлов</span>
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed">
+                    Инженер на стыке <span class="text-cyan-400 font-medium">электроники</span>, <span class="text-violet-400 font-medium">микроконтроллеров</span> и <span class="text-pink-400 font-medium">нейросетей</span>.
+                </p>
+                <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+                    Оптимизирую бизнес-процессы, нахожу «узкие места» и создаю будущее через автоматизацию.
+                </p>
+                
+                <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#projects" class="group relative px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)]">
+                        <span class="relative z-10 flex items-center justify-center gap-2">
+                            Смотреть проекты 
+                            <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                        </span>
+                    </a>
+                    <a href="#profile" class="px-8 py-4 bg-slate-800/50 border border-slate-600 hover:border-white text-white font-bold rounded-xl transition-all hover:bg-slate-800">
+                        Подробнее обо мне
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-500 hidden md:block">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- 1. Краткий профиль -->
+    <section id="profile" class="py-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <span class="section-number">01. ПРОФИЛЬ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">Краткий профиль</h2>
+                
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-cyan-500">
+                    <div class="prose-text text-lg leading-relaxed">
+                        <p>
+                            Меня зовут <strong>Орлов Михаил Кириллович</strong>, я студент 4 курса ГУАП по направлению «Электроэнергетика и электротехника». Практически ориентируюсь на стык электроники, программирования микроконтроллеров и прикладного использования нейросетей для оптимизации бизнес-процессов.
+                        </p>
+                        <p>
+                            Мне близки задачи, где нужно:
+                        </p>
+                        <ul class="custom-list mb-6 ml-4 space-y-2 text-gray-300">
+                            <li>разобраться в системе,</li>
+                            <li>найти «узкие места»,</li>
+                            <li>автоматизировать рутину и повысить эффективность за счёт технологий (IoT, нейросети, чат-боты, интеграции).</li>
+                        </ul>
+                        <p>
+                            По личностному профилю (Big Five) у меня высокая эмоциональная устойчивость, добросовестность, доброжелательность и открытость новому, а также <strong>IQ 125</strong> по матрицам Равена, что отражает развитое абстрактно-логическое мышление и способность быстро осваивать сложные концепции.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Образование и академические интересы -->
+    <section id="education" class="py-20 relative bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <span class="section-number">02. ЗНАНИЯ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Образование и интересы</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- University Info -->
+                <div class="lg:col-span-1 reveal">
+                    <div class="glass-card p-6 rounded-2xl h-full border-t-4 border-violet-500">
+                        <div class="w-16 h-16 bg-violet-900/30 rounded-xl flex items-center justify-center mb-6 text-violet-400 text-2xl">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">ГУАП</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Государственный университет аэрокосмического приборостроения</p>
+                        <div class="space-y-3 text-gray-300">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-bolt text-yellow-500 mt-1"></i>
+                                <div>
+                                    <strong class="block text-white text-sm">Направление</strong>
+                                    Электроэнергетика и электротехника
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-calendar-days text-cyan-500 mt-1"></i>
+                                <div>
+                                    <strong class="block text-white text-sm">Курс</strong>
+                                    Студент 4 курса
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disciplines -->
+                <div class="lg:col-span-2 reveal delay-100">
+                    <div class="glass-card p-8 rounded-2xl h-full">
+                        <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-book-open text-cyan-400"></i>
+                            Ключевые дисциплины
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-lg font-semibold text-cyan-300 mb-2">Интернет вещей (IoT)</h4>
+                                <p class="text-gray-400 text-sm">Проектирование систем на базе микроконтроллеров и одноплатных ПК, интеграция датчиков, управление устройствами.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-violet-300 mb-2">Программирование микроконтроллеров</h4>
+                                <p class="text-gray-400 text-sm">Практическая работа с Arduino, Raspberry Pi, построение простых кибер-физических систем.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-pink-300 mb-2">Основы искусственного интеллекта</h4>
+                                <p class="text-gray-400 text-sm">Базовые модели нейросетей, понимание принципов работы перцептрона, детекция объектов, применение ИИ в прикладных задачах.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Projects -->
+            <div class="mt-12 reveal delay-200">
+                <h3 class="text-2xl font-bold text-white mb-8 text-center">Учебно-проектные работы</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div class="glass-card p-6 rounded-xl hover:bg-slate-800/50 transition-colors group">
+                        <h4 class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors mb-3">Система детекции автомобилей и людей</h4>
+                        <div class="mb-3 text-xs font-mono text-cyan-500">Raspberry Pi • AI</div>
+                        <p class="text-gray-400 text-sm mb-3">Запуск и настройка нейросети на детект машин и людей на маломощном устройстве (в составе команды).</p>
+                        <p class="text-gray-500 text-xs"><strong>Вклад:</strong> установка и настройка ПО, разбор архитектуры модели, участие в отладке.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl hover:bg-slate-800/50 transition-colors group">
+                        <h4 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors mb-3">Гаджет для парника</h4>
+                        <div class="mb-3 text-xs font-mono text-yellow-500">Arduino Uno • Sensors</div>
+                        <p class="text-gray-400 text-sm mb-3">Контроль освещенности, влажности и температуры. Измерение параметров среды, регулировка, вывод данных на LCD.</p>
+                        <p class="text-gray-500 text-xs"><strong>Вклад:</strong> подключение и программирование датчиков, логика управления, интерфейс.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl hover:bg-slate-800/50 transition-colors group">
+                        <h4 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors mb-3">Светофор на микроконтроллере</h4>
+                        <div class="mb-3 text-xs font-mono text-red-500">Arduino • Logic</div>
+                        <p class="text-gray-400 text-sm mb-3">Реализация базовой логики светофора, работа с таймингами, выходами, элементами индикации.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl hover:bg-slate-800/50 transition-colors group">
+                        <h4 class="text-lg font-bold text-white group-hover:text-pink-400 transition-colors mb-3">Перцептрон и модификации</h4>
+                        <div class="mb-3 text-xs font-mono text-pink-500">Neural Networks • Math</div>
+                        <p class="text-gray-400 text-sm mb-3">Разбор и реализация перцептрона с одним нейроном и более современных моделей. Понимание принципов обучения «с нуля».</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Профессиональный опыт -->
+    <section id="experience" class="py-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <span class="section-number">03. ОПЫТ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 text-white">Профессиональный опыт</h2>
+                
+                <div class="relative border-l-2 border-slate-700 ml-3 space-y-12 pb-4">
+                    <!-- Item -->
+                    <div class="relative pl-8">
+                        <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-900 border-4 border-cyan-500"></div>
+                        
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-white">HR-специалист в недвижимости</h3>
+                            <span class="inline-block px-3 py-1 mt-2 sm:mt-0 rounded-full bg-slate-800 text-xs font-mono text-gray-400 border border-slate-700">1,5 года</span>
+                        </div>
+                        
+                        <div class="glass-card p-6 rounded-xl mb-6">
+                            <p class="text-gray-300 mb-4 italic border-l-4 border-slate-600 pl-4 text-sm">
+                                Есть письменная рекомендация с последнего места работы.
+                                <br>Причина ухода: сокращение в связи с падением покупательской способности населения.
+                            </p>
+                            
+                            <h4 class="text-white font-semibold mb-2 text-sm uppercase tracking-wide text-cyan-400">Основные задачи:</h4>
+                            <ul class="custom-list text-gray-400 mb-6 text-sm space-y-1">
+                                <li>Поиск и первичный отбор кандидатов</li>
+                                <li>Проведение собеседований</li>
+                                <li>Сопровождение новичков в первые этапы работы</li>
+                                <li>Коммуникация с руководством по вопросам подбора и адаптации персонала</li>
+                            </ul>
+
+                            <div class="bg-cyan-900/20 p-4 rounded-lg border border-cyan-500/20">
+                                <h4 class="text-cyan-300 font-bold text-sm mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-lightbulb"></i> Инсайт
+                                </h4>
+                                <p class="text-gray-300 text-sm">
+                                    На этом опыте я глубоко увидел, как устроен HR-процесс «изнутри», понял, где теряется время и конверсия кандидатов, и начал системно интересоваться <strong>автоматизацией HR через нейросети и чат-ботов</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Проекты (Main Portfolio) -->
+    <section id="projects" class="py-20 relative bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-16 text-center">
+                <span class="section-number">04. ПОРТФОЛИО</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Проекты по автоматизации</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Реальные практические решения: бизнес-боты, IoT системы и нейросети.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- 4.1 User Bot -->
+                <div class="reveal glass-card rounded-2xl overflow-hidden group border border-white/5 hover:border-cyan-500/50 transition-all duration-500">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-900/30 flex items-center justify-center text-cyan-400 text-2xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">HR Tech</span>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">Юзер-бот для первичного контакта</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-cyan-200 uppercase mb-1">Цель</h4>
+                                <p class="text-gray-400 text-sm">Повысить конверсию заинтересованных кандидатов и сократить время HR на «холодный» первичный контакт.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-cyan-200 uppercase mb-1">Функционал</h4>
+                                <ul class="custom-list text-gray-400 text-sm space-y-1">
+                                    <li>Отвечает на базовые вопросы (мимикрия под человека).</li>
+                                    <li>Собирает анкету и данные.</li>
+                                    <li>Сортирует данные в Google-таблицы.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-800/50 p-3 rounded-lg">
+                                <h4 class="text-xs font-bold text-white mb-1">Результат:</h4>
+                                <p class="text-xs text-gray-400">Снижение нагрузки на HR, уменьшение потерь кандидатов, повышение КПД.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.2 Onboarding Bot -->
+                <div class="reveal glass-card rounded-2xl overflow-hidden group border border-white/5 hover:border-violet-500/50 transition-all duration-500 delay-100">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-violet-900/30 flex items-center justify-center text-violet-400 text-2xl">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                            <span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">EdTech</span>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-violet-400 transition-colors">Бот по онбордингу персонала</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-violet-200 uppercase mb-1">Цель</h4>
+                                <p class="text-gray-400 text-sm">Стандартизировать обучающий процесс, разгрузить наставников, повысить качество проверки.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-violet-200 uppercase mb-1">Функционал</h4>
+                                <ul class="custom-list text-gray-400 text-sm space-y-1">
+                                    <li>Выдача теории блоками.</li>
+                                    <li>Промежуточные тесты.</li>
+                                    <li><strong>Финальный экзамен с ИИ-контролером</strong> (допуск/недопуск).</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-800/50 p-3 rounded-lg">
+                                <h4 class="text-xs font-bold text-white mb-1">Результат:</h4>
+                                <p class="text-xs text-gray-400">Сокращение времени наставников, прозрачная система допуска, масштабируемость.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.3 Knowledge Base Bot -->
+                <div class="reveal glass-card rounded-2xl overflow-hidden group border border-white/5 hover:border-pink-500/50 transition-all duration-500">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-pink-900/30 flex items-center justify-center text-pink-400 text-2xl">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">NLP / AI</span>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-pink-400 transition-colors">Бот-«знаниевая база»</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-pink-200 uppercase mb-1">Цель</h4>
+                                <p class="text-gray-400 text-sm">Сделать историю рабочих чатов доступной через «умный интерфейс».</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-pink-200 uppercase mb-1">Функционал</h4>
+                                <ul class="custom-list text-gray-400 text-sm space-y-1">
+                                    <li>Индексация истории чатов.</li>
+                                    <li>Мгновенные ответы на повторяющиеся вопросы.</li>
+                                    <li>Работает как FAQ на стероидах.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-800/50 p-3 rounded-lg">
+                                <h4 class="text-xs font-bold text-white mb-1">Результат:</h4>
+                                <p class="text-xs text-gray-400">Мгновенный доступ к знаниям, снижение вопросов к руководству.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.6 RFID System -->
+                <div class="reveal glass-card rounded-2xl overflow-hidden group border border-white/5 hover:border-green-500/50 transition-all duration-500 delay-100">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-green-900/30 flex items-center justify-center text-green-400 text-2xl">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span class="text-xs font-mono text-gray-500 border border-gray-700 px-2 py-1 rounded">IoT</span>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-green-400 transition-colors">RFID-система на Raspberry Pi</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-green-200 uppercase mb-1">Цель</h4>
+                                <p class="text-gray-400 text-sm">Создать систему контроля доступа с передачей данных по Wi-Fi.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-green-200 uppercase mb-1">Функционал</h4>
+                                <ul class="custom-list text-gray-400 text-sm space-y-1">
+                                    <li>Идентификация через RFID-метки.</li>
+                                    <li>Интеграция с Raspberry Pi.</li>
+                                    <li>Передача данных на сервер для логирования.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-800/50 p-3 rounded-lg">
+                                <h4 class="text-xs font-bold text-white mb-1">Стек:</h4>
+                                <p class="text-xs text-gray-400">Raspberry Pi, Python, Networking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Other Bots Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 reveal">
+                <div class="glass-card p-6 rounded-xl">
+                    <h4 class="font-bold text-white mb-2"><i class="fa-solid fa-headset text-blue-400 mr-2"></i>Бот поддержки клиентов</h4>
+                    <p class="text-sm text-gray-400">Аналог «госуслуг» для бизнеса. Автоответы 24/7, FAQ, консультации.</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl">
+                    <h4 class="font-bold text-white mb-2"><i class="fa-solid fa-wrench text-orange-400 mr-2"></i>Персональные инструменты</h4>
+                    <p class="text-sm text-gray-400">Узкоспециализированные боты «под себя»: помощники, ускорение бытовых задач, ИИ-сценарии.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Навыки и компетенции -->
+    <section id="skills" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <span class="section-number">05. СТЕК</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Навыки и компетенции</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Hard Skills Group 1 -->
+                <div class="reveal glass-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-cyan-400 mb-4">Микроконтроллеры & IoT</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-cyan-600 mt-1 mr-2"></i> <span><strong>Arduino</strong>: датчики, исполнительные устройства, автоматизация</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-cyan-600 mt-1 mr-2"></i> <span><strong>Raspberry Pi</strong>: настройка, запуск моделей ИИ, RFID, IoT</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-cyan-600 mt-1 mr-2"></i> <span>Базовое понимание ООП</span></li>
+                    </ul>
+                </div>
+
+                <!-- Hard Skills Group 2 -->
+                <div class="reveal delay-100 glass-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-violet-400 mb-4">AI & Neural Networks</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-violet-600 mt-1 mr-2"></i> <span>Архитектура нейросетей (принципы)</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-violet-600 mt-1 mr-2"></i> <span>Донастройка моделей (детекция, боты)</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-violet-600 mt-1 mr-2"></i> <span><strong>Prompt Engineering</strong>: проектирование сложных систем промптов</span></li>
+                    </ul>
+                </div>
+
+                <!-- Hard Skills Group 3 -->
+                <div class="reveal delay-200 glass-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-pink-400 mb-4">DevOps & Infra</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-pink-600 mt-1 mr-2"></i> <span><strong>Docker</strong> (контейнеризация)</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-pink-600 mt-1 mr-2"></i> <span>Web Hosting / VPS / Deploy</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-pink-600 mt-1 mr-2"></i> <span>Google Sheets API & Integrations</span></li>
+                    </ul>
+                </div>
+
+                <!-- NEW: HR & Social Intelligence -->
+                <div class="reveal delay-300 glass-card p-6 rounded-xl border border-green-500/20">
+                    <h3 class="text-lg font-bold text-green-400 mb-4">HR & Social Intelligence</h3>
+                    <p class="text-xs text-gray-500 mb-3">Опыт в HR дал уникальное преимущество:</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><i class="fa-solid fa-user-group text-green-600 mt-1 mr-2"></i> <span><strong>Чуткость и эмпатия</strong>: считываю невербалику, понимаю истинную мотивацию собеседника.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-handshake text-green-600 mt-1 mr-2"></i> <span><strong>Разрешение конфликтов</strong>: нахожу точки соприкосновения в сложных ситуациях.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-ear-listen text-green-600 mt-1 mr-2"></i> <span><strong>Активное слушание</strong>: умение услышать «боль» пользователя или коллеги.</span></li>
+                    </ul>
+                </div>
+
+                <!-- NEW: Cognitive & Creativity -->
+                <div class="reveal delay-300 glass-card p-6 rounded-xl border border-yellow-500/20">
+                    <h3 class="text-lg font-bold text-yellow-400 mb-4">Студенческая хватка</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><i class="fa-solid fa-bolt text-yellow-600 mt-1 mr-2"></i> <span><strong>Быстрое обучение</strong>: перерабатываю огромные объемы информации и выделяю суть за минимальное время.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-lightbulb text-yellow-600 mt-1 mr-2"></i> <span><strong>Креативность</strong>: генерация нестандартных решений для рутинных задач.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-magnifying-glass text-yellow-600 mt-1 mr-2"></i> <span><strong>Исследовательский подход</strong>: не боюсь «копать» документацию до основания.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Soft Skills (Expanded) -->
+                <div class="reveal delay-300 glass-card p-6 rounded-xl bg-slate-800/50">
+                    <h3 class="text-lg font-bold text-white mb-4">Soft Skills & Leadership</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start"><i class="fa-solid fa-star text-white mt-1 mr-2"></i> <span><strong>Системное мышление</strong>: вижу процессы целиком.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check-double text-white mt-1 mr-2"></i> <span><strong>Ответственность</strong>: если беру задачу — довожу до конца.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-people-group text-white mt-1 mr-2"></i> <span><strong>Лидерство</strong>: готов брать инициативу в проектной работе.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-shield-halved text-white mt-1 mr-2"></i> <span><strong>Эмоциональная устойчивость</strong>: холодный разум в стрессе.</span></li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <div class="mt-6 text-center reveal">
+                <span class="inline-block px-4 py-2 bg-slate-800 rounded-full text-sm text-gray-400 border border-slate-700">
+                    Языки: Русский (Родной) • Английский (B1)
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Личностный профиль (Big Five + IQ) -->
+    <section id="personality" class="py-20 relative bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12 text-center">
+                <span class="section-number">06. ЛИЧНОСТЬ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Личностный и когнитивный профиль</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Big Five -->
+                <div class="reveal glass-card p-8 rounded-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Big Five Profile</h3>
+                        <a href="https://bigfive-test.com/ru/result/6932d606902b497ab211ec43" target="_blank" class="text-xs text-cyan-400 hover:underline">Смотреть результат <i class="fa-solid fa-external-link-alt"></i></a>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <!-- Trait 1 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <h4 class="text-cyan-400 font-bold text-lg">Эмоциональная устойчивость <span class="text-gray-500 text-xs font-normal ml-2">(Low Neuroticism)</span></h4>
+                                <span class="text-white font-mono text-sm">Высокая</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-2">
+                                Сохраняю хладнокровие и рациональность в стрессовых ситуациях. Не поддаюсь панике, а фокусируюсь на поиске решения проблемы.
+                            </p>
+                            <div class="h-1.5 bg-slate-700/50 rounded-full"><div class="h-full bg-cyan-500 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" style="width: 92%"></div></div>
+                        </div>
+
+                        <!-- Trait 2 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <h4 class="text-violet-400 font-bold text-lg">Добросовестность <span class="text-gray-500 text-xs font-normal ml-2">(Conscientiousness)</span></h4>
+                                <span class="text-white font-mono text-sm">Высокая</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-2">
+                                Ориентация на результат, самодисциплина и ответственность. Если беру задачу — довожу до конца. Умею планировать долгосрочные цели.
+                            </p>
+                            <div class="h-1.5 bg-slate-700/50 rounded-full"><div class="h-full bg-violet-500 rounded-full shadow-[0_0_10px_rgba(139,92,246,0.5)]" style="width: 88%"></div></div>
+                        </div>
+
+                        <!-- Trait 3 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <h4 class="text-pink-400 font-bold text-lg">Открытость опыту <span class="text-gray-500 text-xs font-normal ml-2">(Openness)</span></h4>
+                                <span class="text-white font-mono text-sm">Высокая</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-2">
+                                Высокий интерес к новым идеям, технологиям и абстрактному мышлению. Постоянно ищу нестандартные подходы к решению задач.
+                            </p>
+                            <div class="h-1.5 bg-slate-700/50 rounded-full"><div class="h-full bg-pink-500 rounded-full shadow-[0_0_10px_rgba(236,72,153,0.5)]" style="width: 90%"></div></div>
+                        </div>
+
+                        <!-- Trait 4 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <h4 class="text-green-400 font-bold text-lg">Доброжелательность <span class="text-gray-500 text-xs font-normal ml-2">(Agreeableness)</span></h4>
+                                <span class="text-white font-mono text-sm">Высокая</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-2">
+                                Эмпатия, доверие к людям и альтруизм. Легко нахожу общий язык с коллегами, умею слушать и создавать комфортную атмосферу в команде.
+                            </p>
+                            <div class="h-1.5 bg-slate-700/50 rounded-full"><div class="h-full bg-green-500 rounded-full shadow-[0_0_10px_rgba(34,197,94,0.5)]" style="width: 85%"></div></div>
+                        </div>
+                        
+                        <!-- Trait 5 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <h4 class="text-yellow-400 font-bold text-lg">Экстраверсия <span class="text-gray-500 text-xs font-normal ml-2">(Extraversion)</span></h4>
+                                <span class="text-white font-mono text-sm">Выше средней</span>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-2">
+                                Активность и лидерство без навязчивости. Мне комфортно в общении, но я ценю продуктивность, а не шум.
+                            </p>
+                            <div class="h-1.5 bg-slate-700/50 rounded-full"><div class="h-full bg-yellow-500 rounded-full shadow-[0_0_10px_rgba(234,179,8,0.5)]" style="width: 75%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IQ Stats -->
+                <div class="reveal">
+                    <div class="glass-card p-8 rounded-2xl text-center border border-cyan-500/20 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-cyan-500 to-violet-500"></div>
+                        
+                        <h3 class="text-gray-400 text-sm uppercase tracking-widest mb-2">Когнитивные способности</h3>
+                        <div class="text-7xl font-extrabold text-white mb-2 tracking-tight text-gradient-gold">125</div>
+                        <div class="text-xl font-bold text-white mb-6">IQ (Raven's Matrices)</div>
+                        
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Уровень выше среднего. Отражает развитое <span class="text-cyan-300">абстрактно-логическое мышление</span>, умение быстро осваивать новые концепции и способность к анализу систем.
+                        </p>
+                        
+                        <a href="https://iq-meter.com/ru/пройти-тест-iq-по-методу-равена/" target="_blank" class="inline-block px-4 py-2 rounded bg-slate-800 text-xs text-gray-400 hover:text-white transition">
+                            Методика Равена
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7 & 8. Мотивация и Развитие -->
+    <section id="motivation" class="py-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <span class="section-number">07. МОТИВАЦИЯ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">Интересы и подход к развитию</h2>
+                
+                <div class="prose-text text-gray-300 space-y-8">
+                    <!-- Interest -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-3">Ключевой интерес</h3>
+                        <p>Оптимизация бизнес-процессов с помощью технологий: нейросетей, чат-ботов, IoT и автоматизации внутренних процессов.</p>
+                    </div>
+                    
+                    <!-- Task Selection -->
+                    <div class="border-l-4 border-violet-500 pl-6 py-2 bg-violet-900/10 rounded-r-lg">
+                        <h3 class="text-xl font-bold text-white mb-3">Выбор задач</h3>
+                        <p class="italic">«Стараюсь выбирать максимально интересные и содержательные задачи, где нужно что-то реально улучшить, "пощупать" результат и соединить технику, логику и понимание людей.»</p>
+                    </div>
+
+                    <!-- Learning Style -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="glass-card p-6 rounded-xl">
+                            <h4 class="font-bold text-white mb-3"><i class="fa-solid fa-graduation-cap text-cyan-400 mr-2"></i>Стиль обучения</h4>
+                            <p class="text-sm text-gray-400 mb-3">Сначала формирую общее понимание системы → потом ухожу в детали. Учусь «под задачу»: есть цель → под неё подбираю инструменты.</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl">
+                            <h4 class="font-bold text-white mb-3"><i class="fa-solid fa-rocket text-pink-400 mr-2"></i>Планы (1-3 года)</h4>
+                            <ul class="text-sm text-gray-400 custom-list">
+                                <li>Углубление в архитектуру ИИ.</li>
+                                <li>Сложные B2B боты.</li>
+                                <li>Инженерная часть (IoT + ERP).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Личное (Хобби) -->
+    <section id="interests" class="py-20 relative bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <span class="section-number">08. ЛИЧНОЕ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Хобби и жизнь</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Item 1 -->
+                <div class="reveal glass-card p-6 rounded-xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-3xl text-green-400 mb-4"><i class="fa-solid fa-gamepad"></i></div>
+                    <h3 class="font-bold text-white mb-2">Киберспорт</h3>
+                    <p class="text-sm text-gray-400">CS, Dota, Warframe. Развитие стратегии, командной координации и реакции.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="reveal delay-100 glass-card p-6 rounded-xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-3xl text-orange-400 mb-4"><i class="fa-solid fa-medal"></i></div>
+                    <h3 class="font-bold text-white mb-2">Спорт</h3>
+                    <p class="text-sm text-gray-400">Настольный теннис (1 места), футбол, бильярд. 9 лет каратэ (дисциплина и выдержка).</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="reveal delay-200 glass-card p-6 rounded-xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-3xl text-blue-400 mb-4"><i class="fa-solid fa-chess"></i></div>
+                    <h3 class="font-bold text-white mb-2">Интеллект</h3>
+                    <p class="text-sm text-gray-400">Шахматы: логика, стратегия, планирование.</p>
+                </div>
+                <!-- Item 4 -->
+                <div class="reveal delay-300 glass-card p-6 rounded-xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-3xl text-pink-400 mb-4"><i class="fa-solid fa-heart"></i></div>
+                    <h3 class="font-bold text-white mb-2">Социальное</h3>
+                    <p class="text-sm text-gray-400">Широкий круг друзей. Домашний кролик (10 лет заботы). Ценю разнообразие взглядов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/30 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold mb-6 text-white">Связаться со мной</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                Открыт к предложениям по автоматизации, разработке ботов и IoT-проектам.
+            </p>
+            
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="#" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-cyan-600 hover:text-white transition-all text-gray-400">
+                    <i class="fa-brands fa-telegram text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-violet-600 hover:text-white transition-all text-gray-400">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="mailto:email@example.com" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all text-gray-400">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                </a>
+            </div>
+            
+            <p class="text-gray-600 text-sm">
+                &copy; 2025 Михаил Орлов.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Canvas Network Animation
+        const canvas = document.getElementById('networkCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(6, 182, 212, 0.5)'; // Cyan
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 15), 80); 
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${0.15 - distance/120})`; // Violet
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+            initParticles();
+        });
+
+        resize();
+        initParticles();
+        animate();
+
+        // 2. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Navbar background scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
